@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Gerenciar conteúdo — CIPA DATAPREV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="container admin-header-content">
+      <a class="admin-brand" href="index.html">
+        <span class="logo-icon" aria-hidden="true">CI</span>
+        <span><strong>CIPA DATAPREV</strong><small>Gerenciamento de conteúdo</small></span>
+      </a>
+      <a class="admin-back-link" href="index.html">← Voltar ao portal</a>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <section class="admin-card admin-login" id="loginPanel">
+      <div class="section-tag">Área restrita</div>
+      <h1>Acesso ao CMS</h1>
+      <p>Entre com o usuário e a senha cadastrados pela administração do portal.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <input id="username" name="username" autocomplete="username" required maxlength="64" />
+        </div>
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn-submit" type="submit">Entrar</button>
+        <p class="admin-message" id="loginMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="admin-card cms-panel" id="cmsPanel" hidden>
+      <div class="cms-heading">
+        <div>
+          <div class="section-tag">Gerenciamento</div>
+          <h1>Conteúdo do portal</h1>
+          <p>As alterações são publicadas no portal após salvar.</p>
+        </div>
+        <div class="cms-account">
+          <span id="loggedInUser"></span>
+          <button class="cms-button cms-button-secondary" id="logoutButton" type="button">Sair</button>
+        </div>
+      </div>
+
+      <nav class="cms-tabs" aria-label="Seções do CMS">
+        <button class="cms-tab active" type="button" data-panel="membersPanel">Integrantes</button>
+        <button class="cms-tab" type="button" data-panel="sipatPanel">SIPAT</button>
+        <button class="cms-tab" type="button" data-panel="newsPanel">Notícias</button>
+        <button class="cms-tab" type="button" data-panel="eventsPanel">Eventos</button>
+      </nav>
+
+      <div id="cmsMessage" class="admin-message" role="status" aria-live="polite"></div>
+
+      <section class="cms-section" id="membersPanel">
+        <div class="cms-section-heading">
+          <div><h2>Integrantes</h2><p>Atualize representantes, funções e unidades.</p></div>
+          <button class="cms-button" type="button" data-action="add" data-type="members">Adicionar integrante</button>
+        </div>
+        <div class="cms-entries" id="membersList"></div>
+      </section>
+
+      <section class="cms-section" id="sipatPanel" hidden>
+        <div class="cms-section-heading">
+          <div><h2>SIPAT</h2><p>Edite as informações principais e a programação.</p></div>
+          <button class="cms-button" type="button" data-action="add" data-type="schedule">Adicionar atividade</button>
+        </div>
+        <form class="cms-sipat-form" id="sipatForm">
+          <div class="form-group">
+            <label for="sipatTitle">Título</label>
+            <input id="sipatTitle" name="title" maxlength="180" required />
+          </div>
+          <div class="form-group">
+            <label for="sipatPeriod">Período</label>
+            <input id="sipatPeriod" name="period" maxlength="160" required />
+          </div>
+          <div class="form-group">
+            <label for="sipatDescription">Descrição</label>
+            <textarea id="sipatDescription" name="description" rows="3" maxlength="500" required></textarea>
+          </div>
+        </form>
+        <h3 class="cms-subheading">Programação</h3>
+        <div class="cms-entries" id="scheduleList"></div>
+      </section>
+
+      <section class="cms-section" id="newsPanel" hidden>
+        <div class="cms-section-heading">
+          <div><h2>Notícias</h2><p>Publique novidades e ações da CIPA.</p></div>
+          <button class="cms-button" type="button" data-action="add" data-type="news">Adicionar notícia</button>
+        </div>
+        <div class="cms-entries" id="newsList"></div>
+      </section>
+
+      <section class="cms-section" id="eventsPanel" hidden>
+        <div class="cms-section-heading">
+          <div><h2>Eventos</h2><p>Gerencie reuniões, campanhas e atividades do portal.</p></div>
+          <button class="cms-button" type="button" data-action="add" data-type="events">Adicionar evento</button>
+        </div>
+        <div class="cms-entries" id="eventsList"></div>
+      </section>
+
+      <div class="cms-save-bar">
+        <span>As alterações ficam como rascunho até serem salvas.</span>
+        <button class="btn-submit cms-save-button" id="saveButton" type="button">Salvar e publicar</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="cms-dialog" id="recordDialog">
+    <form id="recordForm">
+      <h2 id="recordDialogTitle"></h2>
+      <div id="recordFields"></div>
+      <div class="cms-dialog-actions">
+        <button class="cms-button cms-button-secondary" id="cancelRecordButton" type="button">Cancelar</button>
+        <button class="cms-button" type="submit">Concluir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "portal-cipa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal da CIPA com CMS protegido",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "user:add": "node scripts/add-user.js"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true
+  }
+}

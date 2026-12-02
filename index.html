@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal Institucional da CIPA DATAPREV - Comissão Interna de Prevenção de Acidentes e Assédio" />
+  <title>CIPA DATAPREV — Portal Institucional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NOTIFICATION BANNER -->
+<div class="notif-banner" id="notifBanner" role="alert">
+  📢 <strong id="sipatBannerTitle">SIPAT 2026</strong> — <span id="sipatBannerMessage">Inscrições abertas! Participe das palestras e atividades de 14 a 18 de julho.</span>
+  <a href="#sipat" style="color:white;text-decoration:underline;margin-left:4px">Saiba mais</a>
+  <button class="notif-close" onclick="document.getElementById('notifBanner').remove()" aria-label="Fechar aviso">✕</button>
+</div>
+
+<!-- HEADER -->
+<header id="header" role="banner">
+  <div class="header-top">
+    <div class="container">
+      <span>Portal Interno DATAPREV — Acesso exclusivo para empregados</span>
+      <span>🔒 Ambiente seguro e confidencial</span>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <div class="logo-area">
+        <div class="logo-icon" aria-hidden="true">CI</div>
+        <div class="logo-text">
+          <h1>CIPA DATAPREV</h1>
+        </div>
+      </div>
+      <nav role="navigation" aria-label="Menu principal">
+        <a href="#inicio" class="active">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#integrantes">Integrantes</a>
+        <a href="#sipat">SIPAT</a>
+        <a href="#saude">Saúde</a>
+        <a href="#assedio">Assédio</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-search" id="btnSearch" aria-label="Buscar" title="Busca global">🔍</button>
+        <button class="btn-theme" id="btnTheme" aria-label="Alternar tema" title="Modo claro/escuro">🌙</button>
+        <a href="../cipa-jogo-educacional/index.html" class="btn-jogo" target="_blank" rel="noopener" title="Jogo Educacional da CIPA">🎮 Jogo Educacional</a>
+        <a href="https://200.152.47.239.sslip.io/cipa-dataprev/" class="btn-cipeirinho" target="_blank" rel="noopener" title="Agente de IA Cipeirinho">🤖 Cipeirinho IA</a>
+        <button class="btn-canal" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Canal de Comunicação</button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre a CIPA</a>
+    <a href="#integrantes">Integrantes</a>
+    <a href="#sipat">SIPAT</a>
+    <a href="#saude">Segurança e Saúde</a>
+    <a href="#assedio">Prevenção ao Assédio</a>
+    <a href="#noticias">Notícias</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<div class="portal-status" id="portalStatus" role="alert" hidden></div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Busca global">
+  <div class="search-box">
+    <input type="search" placeholder="Buscar no portal CIPA DATAPREV..." aria-label="Campo de busca" id="searchInput" autofocus />
+    <p style="margin-top:10px;font-size:0.8rem;color:var(--text-muted)">Pressione ESC para fechar</p>
+  </div>
+</div>
+
+<!-- HERO -->
+<main id="inicio">
+<section id="hero" aria-label="Apresentação da CIPA">
+  <div class="hero-bg-pattern" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text fade-in">
+        <div class="hero-badge">
+          <span></span> Portal Oficial · Gestão 2026–2027
+        </div>
+        <h2>CIPA DATAPREV<br/><em>Construindo um ambiente</em> de trabalho mais seguro, saudável e respeitoso para todos.</h2>
+        <p>A Comissão Interna de Prevenção de Acidentes e Assédio trabalha para garantir a saúde, segurança e bem-estar de todos os empregados da DATAPREV.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="document.getElementById('sobre').scrollIntoView({behavior:'smooth'})">Conheça a CIPA</button>
+          <button class="btn-outline" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Canal de Comunicação</button>
+          <a href="../cipa-jogo-educacional/index.html" target="_blank" rel="noopener" class="btn-jogo-hero">🎮 Jogo Educacional</a>
+          <a href="https://200.152.47.239.sslip.io/cipa-dataprev/" target="_blank" rel="noopener" class="btn-cipeirinho-hero">🤖 Cipeirinho IA</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>247</strong><span>Dias sem acidentes</span></div>
+          <div class="hero-stat"><strong>18</strong><span>Campanhas em 2026</span></div>
+          <div class="hero-stat"><strong>3.2k</strong><span>Empregados alcançados</span></div>
+        </div>
+      </div>
+      <div class="hero-visual fade-in" aria-hidden="true">
+        <div class="hero-card">
+          <div class="hero-card-icon" style="background:rgba(0,168,89,0.2)">🛡️</div>
+          <div class="hero-card-text">
+            <strong>Segurança do Trabalho</strong>
+            <span>Prevenção de acidentes e riscos ocupacionais</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon" style="background:rgba(245,166,35,0.2)">🧠</div>
+          <div class="hero-card-text">
+            <strong>Saúde Mental</strong>
+            <span>Apoio ao bem-estar emocional dos empregados</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon" style="background:rgba(124,58,237,0.2)">🤝</div>
+          <div class="hero-card-text">
+            <strong>Prevenção ao Assédio</strong>
+            <span>Ambiente de trabalho respeitoso e inclusivo</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon" style="background:rgba(14,165,233,0.2)">📋</div>
+          <div class="hero-card-text">
+            <strong>NR-5 e Legislação</strong>
+            <span>Conformidade com normas regulamentadoras</span>
+          </div>
+        </div>
+        <a href="../cipa-jogo-educacional/index.html" target="_blank" rel="noopener" class="hero-card hero-card-jogo" style="text-decoration:none">
+          <div class="hero-card-icon" style="background:rgba(245,166,35,0.25)">🎮</div>
+          <div class="hero-card-text">
+            <strong style="color:#FDE68A">Jogo Educacional CIPA</strong>
+            <span>Aprenda sobre segurança de forma interativa</span>
+          </div>
+          <span style="margin-left:auto;font-size:0.75rem;color:rgba(255,255,255,0.5);white-space:nowrap">Jogar →</span>
+        </a>
+        <a href="https://200.152.47.239.sslip.io/cipa-dataprev/" target="_blank" rel="noopener" class="hero-card hero-card-cipeirinho" style="text-decoration:none">
+          <div class="hero-card-icon" style="background:rgba(99,102,241,0.25)">🤖</div>
+          <div class="hero-card-text">
+            <strong style="color:#C7D2FE">Cipeirinho IA</strong>
+            <span>Agente de IA para dúvidas sobre a CIPA</span>
+          </div>
+          <span style="margin-left:auto;font-size:0.75rem;color:rgba(255,255,255,0.5);white-space:nowrap">Acessar →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" aria-labelledby="sobre-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Sobre a CIPA</div>
+      <h2 id="sobre-title">Quem somos e o que fazemos</h2>
+      <p>A CIPA atua na promoção da saúde, segurança e qualidade de vida no trabalho, em conformidade com a NR-5.</p>
+    </div>
+    <div class="sobre-grid">
+      <div class="sobre-info fade-in">
+        <h3>Nossa Missão</h3>
+        <p>Prevenir acidentes e doenças decorrentes do trabalho, promovendo a saúde e a segurança dos empregados da DATAPREV, em conformidade com a Norma Regulamentadora NR-5 e demais legislações aplicáveis.</p>
+        <ul class="sobre-list">
+          <li>Identificar e mapear riscos ocupacionais no ambiente de trabalho</li>
+          <li>Elaborar e implementar o Mapa de Riscos da empresa</li>
+          <li>Realizar inspeções periódicas nos locais de trabalho</li>
+          <li>Promover campanhas de conscientização e prevenção</li>
+          <li>Investigar causas de acidentes e doenças ocupacionais</li>
+          <li>Prevenir e combater o assédio moral e sexual</li>
+          <li>Garantir canal seguro para denúncias e relatos</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <span style="padding:6px 14px;background:rgba(0,63,127,0.08);color:var(--primary);border-radius:20px;font-size:0.78rem;font-weight:600">NR-5</span>
+          <span style="padding:6px 14px;background:rgba(0,168,89,0.08);color:var(--accent);border-radius:20px;font-size:0.78rem;font-weight:600">PGR</span>
+          <span style="padding:6px 14px;background:rgba(245,166,35,0.1);color:#B45309;border-radius:20px;font-size:0.78rem;font-weight:600">SIPAT</span>
+          <span style="padding:6px 14px;background:rgba(124,58,237,0.08);color:#7C3AED;border-radius:20px;font-size:0.78rem;font-weight:600">Anti-Assédio</span>
+        </div>
+      </div>
+      <div class="sobre-cards fade-in">
+        <div class="sobre-card">
+          <h4>📜 NR-5 — Norma Regulamentadora</h4>
+          <p>A CIPA é regulamentada pela NR-5 do Ministério do Trabalho e Emprego, que estabelece a obrigatoriedade de sua constituição em empresas com mais de 20 empregados.</p>
+        </div>
+        <div class="sobre-card">
+          <h4>🎯 Objetivos Estratégicos</h4>
+          <p>Reduzir índices de acidentes, promover saúde ocupacional, garantir ambiente de trabalho seguro e respeitoso, e fomentar cultura de prevenção contínua.</p>
+        </div>
+        <div class="sobre-card">
+          <h4>⚖️ Legislação Aplicável</h4>
+          <p>NR-5, NR-17 (Ergonomia), Lei 9.029/95, Lei 14.457/22 (Programa Emprega + Mulheres), Política Interna de Prevenção ao Assédio da DATAPREV.</p>
+        </div>
+        <div class="sobre-card">
+          <h4>📊 Programa de Gestão de Riscos</h4>
+          <p>O PGR identifica, avalia e controla os riscos ocupacionais, sendo atualizado anualmente com participação ativa dos membros da CIPA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRANTES -->
+<section id="integrantes" aria-labelledby="integrantes-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Gestão 2026–2027</div>
+      <h2 id="integrantes-title">Integrantes da CIPA</h2>
+      <p>Conheça os representantes eleitos e designados que compõem a CIPA DATAPREV na gestão atual.</p>
+    </div>
+    <div class="filter-bar fade-in" role="group" aria-label="Filtrar por unidade">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="sede">Sede — Brasília</button>
+      <button class="filter-btn" data-filter="rj">Rio de Janeiro</button>
+      <button class="filter-btn" data-filter="sp">São Paulo</button>
+      <button class="filter-btn" data-filter="ne">Nordeste</button>
+    </div>
+    <div class="members-grid fade-in" id="membersGrid">
+      <div class="member-card" data-unit="sede">
+        <div class="member-avatar">AM</div>
+        <div class="member-role">Presidente</div>
+        <h4>Ana Maria Souza</h4>
+        <p class="unit">Sede — Brasília/DF</p>
+        <a class="contact" href="mailto:ana.souza@dataprev.gov.br">ana.souza@dataprev.gov.br</a>
+      </div>
+      <div class="member-card" data-unit="rj">
+        <div class="member-avatar">CR</div>
+        <div class="member-role">Vice-Presidente</div>
+        <h4>Carlos Roberto Lima</h4>
+        <p class="unit">Rio de Janeiro/RJ</p>
+        <a class="contact" href="mailto:carlos.lima@dataprev.gov.br">carlos.lima@dataprev.gov.br</a>
+      </div>
+      <div class="member-card" data-unit="sp">
+        <div class="member-avatar">PF</div>
+        <div class="member-role">Secretária</div>
+        <h4>Patrícia Ferreira</h4>
+        <p class="unit">São Paulo/SP</p>
+        <a class="contact" href="mailto:patricia.ferreira@dataprev.gov.br">patricia.ferreira@dataprev.gov.br</a>
+      </div>
+      <div class="member-card" data-unit="sede">
+        <div class="member-avatar">MO</div>
+        <div class="member-role">Membro Titular</div>
+        <h4>Marcos Oliveira</h4>
+        <p class="unit">Sede — Brasília/DF</p>
+        <a class="contact" href="mailto:marcos.oliveira@dataprev.gov.br">marcos.oliveira@dataprev.gov.br</a>
+      </div>
+      <div class="member-card" data-unit="ne">
+        <div class="member-avatar">JS</div>
+        <div class="member-role">Membro Titular</div>
+        <h4>Juliana Santos</h4>
+        <p class="unit">Recife/PE</p>
+        <a class="contact" href="mailto:juliana.santos@dataprev.gov.br">juliana.santos@dataprev.gov.br</a>
+      </div>
+      <div class="member-card" data-unit="rj">
+        <div class="member-avatar">RC</div>
+        <div class="member-role">Membro Titular</div>
+        <h4>Roberto Costa</h4>
+        <p class="unit">Rio de Janeiro/RJ</p>
+        <a class="contact" href="mailto:roberto.costa@dataprev.gov.br">roberto.costa@dataprev.gov.br</a>
+      </div>
+      <div class="member-card" data-unit="sp">
+        <div class="member-avatar">LA</div>
+        <div class="member-role">Membro Suplente</div>
+        <h4>Luciana Alves</h4>
+        <p class="unit">São Paulo/SP</p>
+        <a class="contact" href="mailto:luciana.alves@dataprev.gov.br">luciana.alves@dataprev.gov.br</a>
+      </div>
+      <div class="member-card" data-unit="sede">
+        <div class="member-avatar">FN</div>
+        <div class="member-role">Membro Suplente</div>
+        <h4>Fernando Nunes</h4>
+        <p class="unit">Sede — Brasília/DF</p>
+        <a class="contact" href="mailto:fernando.nunes@dataprev.gov.br">fernando.nunes@dataprev.gov.br</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDICADORES -->
+<section id="indicadores" aria-labelledby="indicadores-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Dashboard</div>
+      <h2 id="indicadores-title">Indicadores de Saúde e Segurança</h2>
+      <p>Acompanhe os principais indicadores de desempenho da CIPA em tempo real.</p>
+    </div>
+    <div class="kpi-grid fade-in">
+      <div class="kpi-card">
+        <div class="kpi-icon">🛡️</div>
+        <div class="kpi-value" data-target="247">0</div>
+        <div class="kpi-label">Dias sem acidentes</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">📢</div>
+        <div class="kpi-value" data-target="18">0</div>
+        <div class="kpi-label">Campanhas realizadas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🎓</div>
+        <div class="kpi-value" data-target="42">0</div>
+        <div class="kpi-label">Treinamentos concluídos</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">👥</div>
+        <div class="kpi-value" data-target="89">0</div>
+        <div class="kpi-label">% Participação empregados</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🔍</div>
+        <div class="kpi-value" data-target="36">0</div>
+        <div class="kpi-label">Inspeções realizadas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">✅</div>
+        <div class="kpi-value" data-target="124">0</div>
+        <div class="kpi-label">Ações preventivas executadas</div>
+      </div>
+    </div>
+    <div class="chart-area fade-in">
+      <h3>📊 Evolução Mensal de Indicadores — 2026</h3>
+      <canvas id="chartIndicadores" height="80" aria-label="Gráfico de indicadores mensais"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- SIPAT -->
+<section id="sipat" aria-labelledby="sipat-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">SIPAT 2026</div>
+      <h2 id="sipat-title">Semana Interna de Prevenção de Acidentes</h2>
+      <p>De 14 a 18 de julho de 2026 — Participe e cuide da sua saúde e segurança.</p>
+    </div>
+    <div class="sipat-grid">
+      <div class="fade-in">
+        <h3 style="font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:24px">📅 Programação</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">14 de julho · 09h00</div>
+              <h4>🎤 Abertura Oficial da SIPAT 2026</h4>
+              <p>Cerimônia de abertura com a diretoria da DATAPREV e membros da CIPA.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">14 de julho · 14h00</div>
+              <h4>🧠 Palestra: Saúde Mental no Trabalho</h4>
+              <p>Burnout, ansiedade e estratégias de equilíbrio emocional. Dr. Paulo Mendes — Psicólogo Organizacional.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">15 de julho · 10h00</div>
+              <h4>🪑 Workshop: Ergonomia e Postura</h4>
+              <p>Orientações práticas para trabalho presencial e remoto. Fisioterapeuta Carla Rocha.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">16 de julho · 09h00</div>
+              <h4>🤝 Palestra: Prevenção ao Assédio</h4>
+              <p>Conceitos, identificação e canais de denúncia. Equipe Jurídica DATAPREV.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">17 de julho · 14h00</div>
+              <h4>🏃 Ginástica Laboral e Bem-estar</h4>
+              <p>Atividade prática com educador físico. Participação presencial e online.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">18 de julho · 16h00</div>
+              <h4>🏆 Encerramento e Premiação</h4>
+              <p>Entrega de certificados e reconhecimento das melhores práticas de segurança.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <h3 style="font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:24px">📁 Materiais e Recursos</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px">
+          <div class="doc-card">
+            <div class="doc-icon" style="background:rgba(239,68,68,0.1)">📄</div>
+            <div class="doc-info"><h4>Programação Completa SIPAT 2026</h4><span>PDF · 2.1 MB</span></div>
+            <button class="doc-download">⬇ Baixar</button>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon" style="background:rgba(59,130,246,0.1)">📊</div>
+            <div class="doc-info"><h4>Apresentação de Abertura</h4><span>PPTX · 8.4 MB</span></div>
+            <button class="doc-download">⬇ Baixar</button>
+          </div>
+          <div class="doc-card">
+            <div class="doc-icon" style="background:rgba(0,168,89,0.1)">📋</div>
+            <div class="doc-info"><h4>Formulário de Inscrição</h4><span>Online</span></div>
+            <button class="doc-download" style="background:var(--accent)">Inscrever-se</button>
+          </div>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px">
+          <h4 style="font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:12px">🎓 Certificados</h4>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:14px">Certificados disponíveis após participação em pelo menos 3 atividades da SIPAT.</p>
+          <button class="btn-submit" style="padding:10px">Solicitar Certificado</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAUDE -->
+<section id="saude" aria-labelledby="saude-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Segurança e Saúde</div>
+      <h2 id="saude-title">Cuidando de você no trabalho</h2>
+      <p>Conteúdos e orientações para promover saúde, segurança e bem-estar no ambiente de trabalho.</p>
+    </div>
+    <div class="saude-tabs fade-in" role="tablist">
+      <button class="tab-btn active" data-tab="ergonomia" role="tab" aria-selected="true">🪑 Ergonomia</button>
+      <button class="tab-btn" data-tab="mental" role="tab" aria-selected="false">🧠 Saúde Mental</button>
+      <button class="tab-btn" data-tab="seguranca" role="tab" aria-selected="false">🦺 Segurança</button>
+    </div>
+    <div class="tab-content active" id="tab-ergonomia" role="tabpanel">
+      <div class="saude-card fade-in">
+        <div class="icon">🪑</div>
+        <h4>Postura Correta</h4>
+        <p>Aprenda a ajustar sua cadeira, monitor e teclado para evitar lesões por esforço repetitivo e dores musculares.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">🏠</div>
+        <h4>Trabalho Remoto</h4>
+        <p>Orientações para montar um home office ergonômico, com iluminação adequada e mobiliário correto.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">🤸</div>
+        <h4>Ginástica Laboral</h4>
+        <p>Exercícios rápidos para realizar durante o expediente, prevenindo tensões musculares e melhorando a disposição.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">👁️</div>
+        <h4>Saúde Visual</h4>
+        <p>Dicas para reduzir a fadiga ocular causada pelo uso prolongado de telas e monitores.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">⏱️</div>
+        <h4>Pausas Regulares</h4>
+        <p>A importância de fazer pausas a cada 50 minutos de trabalho contínuo para recuperação física e mental.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">📐</div>
+        <h4>NR-17 Ergonomia</h4>
+        <p>Conheça os requisitos da Norma Regulamentadora 17 e seus direitos relacionados à ergonomia no trabalho.</p>
+      </div>
+    </div>
+    <div class="tab-content" id="tab-mental" role="tabpanel">
+      <div class="saude-card fade-in">
+        <div class="icon">🔥</div>
+        <h4>Burnout</h4>
+        <p>Reconheça os sinais de esgotamento profissional e saiba como buscar apoio antes que afete sua saúde.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">😰</div>
+        <h4>Ansiedade no Trabalho</h4>
+        <p>Técnicas de respiração, mindfulness e gestão do tempo para reduzir a ansiedade no ambiente corporativo.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">⚖️</div>
+        <h4>Equilíbrio Emocional</h4>
+        <p>Estratégias para manter o equilíbrio entre vida pessoal e profissional, prevenindo o adoecimento mental.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">💬</div>
+        <h4>Apoio Psicológico</h4>
+        <p>Conheça os canais de apoio psicológico disponíveis para empregados da DATAPREV.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">😴</div>
+        <h4>Qualidade do Sono</h4>
+        <p>A relação entre sono de qualidade e produtividade, e como melhorar seus hábitos de descanso.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">🌱</div>
+        <h4>Resiliência</h4>
+        <p>Desenvolva sua capacidade de superar adversidades e manter o bem-estar mesmo em situações desafiadoras.</p>
+      </div>
+    </div>
+    <div class="tab-content" id="tab-seguranca" role="tabpanel">
+      <div class="saude-card fade-in">
+        <div class="icon">⚠️</div>
+        <h4>Procedimentos de Emergência</h4>
+        <p>Conheça os procedimentos de evacuação, localização de extintores e saídas de emergência.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">🦺</div>
+        <h4>EPIs e Equipamentos</h4>
+        <p>Orientações sobre uso correto de Equipamentos de Proteção Individual quando aplicável.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">📋</div>
+        <h4>Comunicação de Acidentes</h4>
+        <p>Como registrar e comunicar acidentes de trabalho, incidentes e quase-acidentes corretamente.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">🔌</div>
+        <h4>Segurança Elétrica</h4>
+        <p>Boas práticas para uso seguro de equipamentos elétricos e prevenção de riscos elétricos no escritório.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">🚪</div>
+        <h4>Inspeção do Local de Trabalho</h4>
+        <p>Checklist para identificar riscos no seu ambiente de trabalho e como reportá-los à CIPA.</p>
+      </div>
+      <div class="saude-card fade-in">
+        <div class="icon">🗺️</div>
+        <h4>Mapa de Riscos</h4>
+        <p>Acesse o Mapa de Riscos atualizado da sua unidade e conheça os riscos identificados pela CIPA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSEDIO -->
+<section id="assedio" aria-labelledby="assedio-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Prevenção ao Assédio</div>
+      <h2 id="assedio-title">Tolerância zero ao assédio</h2>
+      <p>A DATAPREV e a CIPA estão comprometidas com um ambiente de trabalho seguro, respeitoso e livre de qualquer forma de assédio.</p>
+    </div>
+    <div class="assedio-grid">
+      <div class="fade-in">
+        <div class="assedio-card">
+          <h4>🚫 O que é Assédio Moral?</h4>
+          <p>Conduta abusiva, repetitiva e intencional que visa humilhar, constranger ou desestabilizar emocionalmente um empregado no ambiente de trabalho.</p>
+        </div>
+        <div class="assedio-card">
+          <h4>⚠️ O que é Assédio Sexual?</h4>
+          <p>Conduta de natureza sexual não desejada, que constranja, intimide ou crie ambiente hostil, incluindo insinuações, propostas e contato físico indesejado.</p>
+        </div>
+        <div class="assedio-card">
+          <h4>🔍 Como Identificar?</h4>
+          <p>Isolamento, humilhações públicas, sobrecarga de trabalho intencional, comentários depreciativos, ameaças veladas e pressão psicológica constante.</p>
+        </div>
+        <div class="assedio-card">
+          <h4>💪 Como Agir?</h4>
+          <p>Documente os fatos, busque apoio de colegas de confiança, registre datas e situações, e utilize os canais oficiais de denúncia da DATAPREV.</p>
+        </div>
+        <button class="btn-denuncia" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
+          🔒 Canal Seguro de Denúncias
+        </button>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.78rem;margin-top:10px">Todas as denúncias são tratadas com sigilo absoluto.</p>
+      </div>
+      <div class="infografico fade-in">
+        <h3>📋 Fluxo de Denúncia</h3>
+        <div class="fluxo-step">
+          <div class="fluxo-num">1</div>
+          <div>
+            <strong>Registre a ocorrência</strong>
+            <span>Documente datas, horários, testemunhas e descrição dos fatos.</span>
+          </div>
+        </div>
+        <div class="fluxo-step">
+          <div class="fluxo-num">2</div>
+          <div>
+            <strong>Acione o Canal de Denúncias</strong>
+            <span>Use o formulário seguro neste portal ou o canal oficial da DATAPREV.</span>
+          </div>
+        </div>
+        <div class="fluxo-step">
+          <div class="fluxo-num">3</div>
+          <div>
+            <strong>Análise pela CIPA/RH</strong>
+            <span>A denúncia é recebida e analisada com total confidencialidade em até 5 dias úteis.</span>
+          </div>
+        </div>
+        <div class="fluxo-step">
+          <div class="fluxo-num">4</div>
+          <div>
+            <strong>Investigação</strong>
+            <span>Comissão apuradora é constituída para investigar os fatos de forma imparcial.</span>
+          </div>
+        </div>
+        <div class="fluxo-step">
+          <div class="fluxo-num">5</div>
+          <div>
+            <strong>Providências e Retorno</strong>
+            <span>Medidas disciplinares e/ou preventivas são adotadas. Denunciante é informado do resultado.</span>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding:14px;background:rgba(255,255,255,0.05);border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,0.1)">
+          <p style="color:rgba(255,255,255,0.8);font-size:0.82rem;line-height:1.6">
+            ⚖️ <strong style="color:white">Base Legal:</strong> Lei 14.457/2022 (Programa Emprega + Mulheres), que torna obrigatória a criação de canais de denúncia e medidas de prevenção ao assédio nas empresas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICIAS -->
+<section id="noticias" aria-labelledby="noticias-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Notícias</div>
+      <h2 id="noticias-title">Últimas Notícias da CIPA</h2>
+      <p>Fique por dentro das ações, campanhas e novidades da CIPA DATAPREV.</p>
+    </div>
+    <div class="news-grid fade-in">
+      <article class="news-card">
+        <div class="news-img">🛡️</div>
+        <div class="news-body">
+          <span class="news-cat">Segurança</span>
+          <h4>CIPA realiza inspeção em todas as unidades da DATAPREV</h4>
+          <p>Membros da CIPA realizaram inspeções presenciais e remotas identificando pontos de melhoria nos ambientes de trabalho.</p>
+          <div class="news-meta">
+            <span class="news-date">📅 10 Jun 2026</span>
+            <a class="news-link" href="#">Ler mais →</a>
+          </div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-img">🧠</div>
+        <div class="news-body">
+          <span class="news-cat">Saúde Mental</span>
+          <h4>Janeiro Branco: CIPA promove semana de conscientização</h4>
+          <p>Ações de conscientização sobre saúde mental, com palestras, rodas de conversa e distribuição de materiais informativos.</p>
+          <div class="news-meta">
+            <span class="news-date">📅 22 Jan 2026</span>
+            <a class="news-link" href="#">Ler mais →</a>
+          </div>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-img">🤝</div>
+        <div class="news-body">
+          <span class="news-cat">Prevenção</span>
+          <h4>Nova política de prevenção ao assédio é aprovada</h4>
+          <p>A DATAPREV aprova nova política interna de prevenção ao assédio moral e sexual, com canais de denúncia aprimorados.</p>
+          <div class="news-meta">
+            <span class="news-date">📅 05 Mar 2026</span>
+            <a class="news-link" href="#">Ler mais →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos" aria-labelledby="eventos-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Agenda</div>
+      <h2 id="eventos-title">Próximos Eventos</h2>
+      <p>Acompanhe a agenda de reuniões, campanhas, treinamentos e eventos da CIPA.</p>
+    </div>
+    <div class="eventos-grid">
+      <div class="fade-in">
+        <h3 style="font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:20px">📅 Julho 2026</h3>
+        <div class="event-list">
+          <div class="event-item">
+            <div class="event-date-box"><strong>07</strong><span>JUL</span></div>
+            <div class="event-info"><h4>Reunião Ordinária da CIPA</h4><p>🕐 14h00 · Online (Teams)</p></div>
+            <span class="event-tag" style="background:rgba(0,63,127,0.1);color:var(--primary)">Reunião</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date-box"><strong>14</strong><span>JUL</span></div>
+            <div class="event-info"><h4>Abertura SIPAT 2026</h4><p>🕐 09h00 · Auditório Central</p></div>
+            <span class="event-tag" style="background:rgba(0,168,89,0.1);color:var(--accent)">SIPAT</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date-box"><strong>16</strong><span>JUL</span></div>
+            <div class="event-info"><h4>Palestra: Prevenção ao Assédio</h4><p>🕐 09h00 · Online e Presencial</p></div>
+            <span class="event-tag" style="background:rgba(124,58,237,0.1);color:#7C3AED">Palestra</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date-box"><strong>18</strong><span>JUL</span></div>
+            <div class="event-info"><h4>Encerramento SIPAT 2026</h4><p>🕐 16h00 · Auditório Central</p></div>
+            <span class="event-tag" style="background:rgba(0,168,89,0.1);color:var(--accent)">SIPAT</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date-box"><strong>28</strong><span>JUL</span></div>
+            <div class="event-info"><h4>Treinamento: Primeiros Socorros</h4><p>🕐 09h00 · Sede Brasília</p></div>
+            <span class="event-tag" style="background:rgba(245,166,35,0.1);color:#B45309">Treinamento</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <h3 style="font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:20px">📅 Agosto 2026</h3>
+        <div class="event-list">
+          <div class="event-item">
+            <div class="event-date-box"><strong>04</strong><span>AGO</span></div>
+            <div class="event-info"><h4>Reunião Ordinária da CIPA</h4><p>🕐 14h00 · Online (Teams)</p></div>
+            <span class="event-tag" style="background:rgba(0,63,127,0.1);color:var(--primary)">Reunião</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date-box"><strong>11</strong><span>AGO</span></div>
+            <div class="event-info"><h4>Campanha: Agosto Lilás</h4><p>🕐 Todo o mês · Todas as unidades</p></div>
+            <span class="event-tag" style="background:rgba(124,58,237,0.1);color:#7C3AED">Campanha</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date-box"><strong>20</strong><span>AGO</span></div>
+            <div class="event-info"><h4>Workshop: Gestão do Estresse</h4><p>🕐 10h00 · Online</p></div>
+            <span class="event-tag" style="background:rgba(245,166,35,0.1);color:#B45309">Workshop</span>
+          </div>
+          <div class="event-item">
+            <div class="event-date-box"><strong>25</strong><span>AGO</span></div>
+            <div class="event-info"><h4>Inspeção de Segurança — RJ</h4><p>🕐 09h00 · Rio de Janeiro</p></div>
+            <span class="event-tag" style="background:rgba(239,68,68,0.1);color:#DC2626">Inspeção</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" aria-labelledby="contato-title">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag">Canal de Comunicação</div>
+      <h2 id="contato-title">Fale com a CIPA</h2>
+      <p>Entre em contato, envie sugestões, tire dúvidas ou registre uma denúncia com total sigilo.</p>
+    </div>
+    <div class="contato-grid">
+      <div class="contato-info fade-in">
+        <h3>Como podemos ajudar?</h3>
+        <p>A CIPA está à disposição para receber dúvidas, sugestões, relatos de incidentes e denúncias. Todas as comunicações são tratadas com sigilo e responsabilidade.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div><strong>E-mail Institucional</strong><span>cipa@dataprev.gov.br</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><strong>Telefone</strong><span>(61) 3030-7000 — Ramal 7200</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div><strong>Microsoft Teams</strong><span>Canal: CIPA DATAPREV</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🔒</div>
+          <div><strong>Canal Anônimo</strong><span>Disponível no formulário ao lado</span></div>
+        </div>
+        <div style="margin-top:20px;padding:16px;background:rgba(0,63,127,0.06);border-radius:var(--radius-sm);border-left:4px solid var(--primary)">
+          <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.6">
+            🔒 <strong style="color:var(--text)">Sigilo garantido:</strong> Todas as denúncias e relatos são tratados com absoluta confidencialidade, conforme política interna da DATAPREV e Lei 14.457/2022.
+          </p>
+        </div>
+      </div>
+      <div class="fade-in">
+        <form id="contatoForm" action="https://formspree.io/f/mgakqnjz" method="POST" novalidate>
+          <input type="hidden" name="_replyto" value="ricardo.rlima@dataprev.gov.br" />
+          <input type="hidden" name="_subject" value="[CIPA DATAPREV] Nova mensagem recebida pelo portal" />
+          <input type="hidden" name="_language" value="pt" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome completo *</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            </div>
+            <div class="form-group">
+              <label for="matricula">Matrícula</label>
+              <input type="text" id="matricula" name="matricula" placeholder="Ex: 123456" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail corporativo *</label>
+            <input type="email" id="email" name="email" placeholder="nome@dataprev.gov.br" required />
+          </div>
+          <div class="form-group">
+            <label for="tipo">Tipo de solicitação *</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Selecione...</option>
+              <option value="duvida">Dúvida</option>
+              <option value="sugestao">Sugestão</option>
+              <option value="denuncia">Denúncia</option>
+              <option value="apoio">Solicitação de apoio</option>
+              <option value="incidente">Relato de incidente</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="assunto">Assunto *</label>
+            <input type="text" id="assunto" name="assunto" placeholder="Descreva brevemente o assunto" required />
+          </div>
+          <div class="form-group">
+            <label for="mensagem">Mensagem *</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva sua mensagem com detalhes..." required></textarea>
+          </div>
+          <div class="form-group" style="display:flex;align-items:center;gap:8px">
+            <input type="checkbox" id="anonimo" name="anonimo" style="width:auto" />
+            <label for="anonimo" style="margin:0;font-weight:400;font-size:0.85rem;cursor:pointer">Enviar de forma anônima (seus dados não serão registrados)</label>
+          </div>
+          <button type="submit" class="btn-submit">📨 Enviar Mensagem</button>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:10px;text-align:center">🔒 Suas informações são enviadas com segurança para a equipe da CIPA.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-area">
+          <div class="logo-icon" aria-hidden="true">CI</div>
+          <div class="logo-text">
+            <h1 style="color:white;font-size:1rem">CIPA DATAPREV</h1>
+            <span style="color:rgba(255,255,255,0.6)">Gestão 2026–2027</span>
+          </div>
+        </div>
+        <p>Comissão Interna de Prevenção de Acidentes e Assédio da DATAPREV — Trabalhando por um ambiente de trabalho mais seguro, saudável e respeitoso.</p>
+        <div style="display:flex;gap:8px">
+          <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1rem" aria-label="Teams">💬</a>
+          <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1rem" aria-label="Email">📧</a>
+          <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1rem" aria-label="SharePoint">📁</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Sobre a CIPA</a></li>
+          <li><a href="#integrantes">Integrantes</a></li>
+          <li><a href="#sipat">SIPAT 2026</a></li>
+          <li><a href="#saude">Saúde e Segurança</a></li>
+          <li><a href="#assedio">Prevenção ao Assédio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="#noticias">Notícias</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+          <li><a href="#contato">Canal de Comunicação</a></li>
+          <li><a href="#indicadores">Indicadores</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Acessibilidade</a></li>
+          <li><a href="#">NR-5 Completa</a></li>
+          <li><a href="#">Portal DATAPREV</a></li>
+          <li><a href="#">Ouvidoria</a></li>
+          <li><a href="admin.html">Gerenciar conteúdo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CIPA DATAPREV — Todos os direitos reservados. Portal de uso exclusivo para empregados.</p>
+      <p>Desenvolvido pela Gestão CIPA 2026–2027 · <a href="#" style="color:rgba(255,255,255,0.5)">Acessibilidade</a> · <a href="#" style="color:rgba(255,255,255,0.5)">Privacidade</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
